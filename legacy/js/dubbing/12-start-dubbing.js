@@ -516,19 +516,17 @@
 
       // # parallel — تنفيذ متوازي
       await Promise.all(
-        // # block — فرع شرطي
-        langArray.map((langCode, index) =>
-          // # block — فرع شرطي
-          new Promise(async (resolve) => {
+        langArray.map(async (langCode, index) => {
+          try {
             // # شرط — فرع منطقي
             if (index > 0) await new Promise((r) => setTimeout(r, 50 * index));
             await dubOneTargetLanguage(langCode);
-            resolve();
-          // # block — فرع شرطي
-          }),
-        // # block — فرع شرطي
-        ),
-      // # block — فرع شرطي
+          } catch (err) {
+            // # block — One language failed; keep the batch moving so Promise.all cannot hang.
+            if (err?.name === 'AbortError') return;
+            global.showToast?.(`Language ${langCode}: ${err.message}`, 'error');
+          }
+        }),
       );
 
       stopLiveDubPreview();
