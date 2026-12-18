@@ -490,8 +490,8 @@
       // # block — فرع شرطي
       };
 
-      // # block — With SSE open, a 3s poll doubled Supabase reads through Cloudflare.
-      const every = Number(intervalMs) >= 1000 ? Number(intervalMs) : 3000;
+      // # block — 5s poll (was 3s) halves Supabase reads; document.hidden also skips ticks.
+      const every = Number(intervalMs) >= 1000 ? Number(intervalMs) : 5000;
       timer = setInterval(tick, every);
       tick();
     });
