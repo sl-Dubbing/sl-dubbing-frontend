@@ -73,12 +73,34 @@
 	let preparedMedia = $state<PreparedMedia | null>(null);
 	let progress = $state(0);
 	let statusText = $state('');
+	let elapsedSeconds = $state(0);
 	let busy = $state(false);
 	let extracting = $state(false);
 	let activeJobIds = $state<string[]>([]);
 	let results = $state<ResultItem[]>([]);
 	let activeResult = $state<ResultItem | null>(null);
 	let abort: AbortController | null = null;
+
+	// # AR Tick elapsed seconds while dubbing so the progress line shows only time, not stages.
+	$effect(() => {
+		if (!busy) {
+			elapsedSeconds = 0;
+			return;
+		}
+		elapsedSeconds = 0;
+		const startedAt = Date.now();
+		const timer = setInterval(() => {
+			elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
+		}, 1000);
+		return () => clearInterval(timer);
+	});
+
+	function formatElapsed(total: number): string {
+		const s = Math.max(0, Math.floor(total));
+		const m = Math.floor(s / 60);
+		const sec = s % 60;
+		return m > 0 ? `${m}:${String(sec).padStart(2, '0')}` : `${sec}s`;
+	}
 
 	const PENDING_PREFIX = 'glotix_pending_dub_jobs_';
 	const MAX_BYTES = 5 * 1024 * 1024 * 1024;
@@ -437,9 +459,14 @@
 							signal
 						});
 						if (res.status === 401) {
-							headers = (await refreshApiAuthHeadersFromSupabase()) || getApiAuthHeaders();
+							headers = await refreshApiAuthHeadersFromSupabase({ force: true });
+							if (!headers) {
+								stop();
+								reject(new Error(`${job.langName}: session expired — please sign in again`));
+								return;
+							}
 							res = await fetch(`${apiBase()}/api/job/${encodeURIComponent(job.jobId)}`, {
-								headers: headers || undefined,
+								headers,
 								signal
 							});
 						}
@@ -815,7 +842,7 @@
 	{#if busy || progress > 0 || statusText}
 		<div class="card-panel progress-card">
 			<div class="progress-head">
-				<strong>{statusText || 'Preparing…'}</strong>
+				<strong>{elapsedSeconds > 0 ? formatElapsed(elapsedSeconds) : (statusText || 'Preparing…')}</strong>
 				<span>{Math.round(progress)}%</span>
 			</div>
 			<div class="bar"><span style={`width:${progress}%`}></span></div>
