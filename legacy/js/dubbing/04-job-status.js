@@ -227,7 +227,7 @@
         if (settled) return;
         sseErrorStreak = 0;
         // # guard — رفض/خروج
-        if (Date.now() - started > 4 * 60 * 60 * 1000) {
+        if (Date.now() - started > 30 * 60 * 1000) {
           // # block — فرع شرطي
           return finish(reject, new Error('Dubbing timed out'));
         }
@@ -320,8 +320,10 @@
       const tick = async () => {
         // # guard — شرط رفض أو خروج مبكر
         if (settled) return;
+        // # block — Skip the poll while the tab is hidden so an idle tab does not keep the API warm.
+        if (document.hidden) return;
         // # guard — شرط رفض أو خروج مبكر
-        if (Date.now() - started > 4 * 60 * 60 * 1000) {
+        if (Date.now() - started > 30 * 60 * 1000) {
           // # return — إرجاع النتيجة
           return finish(reject, new Error('Dubbing timed out'));
         }
