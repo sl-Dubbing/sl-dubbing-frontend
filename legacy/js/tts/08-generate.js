@@ -106,14 +106,16 @@
       throw new Error('No audio received — generation failed');
     }
     const wavUrl = URL.createObjectURL(pcmToWavBlob(collected, sampleRate));
-    if (S.currentAudio && typeof S.currentAudio.pause === 'function') {
-      try { S.currentAudio.pause(); } catch (_) { /* live context already played */ }
-    }
+    // # block — Release the previous blob (no leak) and bind the player so progress/duration update.
+    TtsApp.player.disposeTtsCurrentAudio();
     const audio = new Audio(wavUrl);
     audio._blobUrl = wavUrl;
     audio._downloadUrl = wavUrl;
     audio._rawDownloadUrl = wavUrl;
+    audio.playbackRate = TtsApp.player.getTtsPlaybackSpeedRate?.() || 1;
     S.currentAudio = audio;
+    TtsApp.player.bindTtsAudioElementEvents();
+    TtsApp.ui.setTtsPlayPauseIcon?.(false);
     TtsApp.recent.loadAndRenderRecentTtsWorks();
   }
 
