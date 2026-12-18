@@ -18,11 +18,12 @@ export type ApiFetchOptions = RequestInit & {
 // # FN apiFetch
 // # AR fetch against API_BASE with optional Bearer headers and safe 401 retries
 // # KW عام,general,مصادقة,auth
-async function applyAuthHeaders(headers: Headers): Promise<boolean> {
-	const h = (await refreshApiAuthHeadersFromSupabase()) || getApiAuthHeaders();
-	if (!h) return false;
-	headers.set('Authorization', h.Authorization);
-	headers.set('X-User-Id', h['X-User-Id']);
+async function applyAuthHeaders(headers: Headers, force = false): Promise<boolean> {
+	const h = await refreshApiAuthHeadersFromSupabase(force ? { force: true } : undefined);
+	const resolved = h || (force ? null : getApiAuthHeaders());
+	if (!resolved) return false;
+	headers.set('Authorization', resolved.Authorization);
+	headers.set('X-User-Id', resolved['X-User-Id']);
 	return true;
 }
 
@@ -46,7 +47,7 @@ export async function apiFetch(path: string, options: ApiFetchOptions = {}): Pro
 		await res.text().catch(() => {});
 		if (rest.body instanceof ReadableStream) {
 			console.warn('[apiFetch] Cannot retry 401: request body is a locked stream');
-		} else if (await applyAuthHeaders(headers)) {
+		} else if (await applyAuthHeaders(headers, true)) {
 			res = await send();
 		}
 	}

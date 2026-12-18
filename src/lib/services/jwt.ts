@@ -54,6 +54,23 @@ export function writeGlotixToken(token: string | null | undefined): void {
 	}
 }
 
+// # FN accessTokenExpiresSoon
+// # AR True when the access token exp is within skewSec (default 120s) or already past
+// # KW مصادقة,auth,JWT,supabase
+export function accessTokenExpiresSoon(token: string | null | undefined, skewSec = 120): boolean {
+	if (!token) return true;
+	try {
+		const parts = token.split('.');
+		if (parts.length < 2) return true;
+		const payload = JSON.parse(decodeJwtPayloadPartToUtf8(parts[1])) as { exp?: number };
+		const exp = Number(payload.exp);
+		if (!Number.isFinite(exp)) return false;
+		return exp <= Math.floor(Date.now() / 1000) + skewSec;
+	} catch {
+		return false;
+	}
+}
+
 // # FN parseJwtSub
 // # AR Extract sub claim from access token
 // # KW مصادقة,auth,JWT,supabase

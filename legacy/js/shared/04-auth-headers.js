@@ -10,6 +10,25 @@
 (function (global) {
   const SL = global.SLShared;
 
+  // # FN accessTokenExpiresSoon
+  // # AR True when the access token exp is within skew seconds
+  // # KW مصادقة,auth,JWT,supabase
+  function accessTokenExpiresSoon(token, skewSec) {
+    try {
+      const part = String(token || '').split('.')[1];
+      if (!part) return true;
+      let b64 = part.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const payload = JSON.parse(atob(b64));
+      const exp = Number(payload.exp);
+      if (!Number.isFinite(exp)) return false;
+      const now = Math.floor(Date.now() / 1000);
+      return exp <= now + (skewSec == null ? 120 : skewSec);
+    } catch (_) {
+      return false;
+    }
+  }
+
   /** بناء_ترويسات_مصادقة_API — sub من JWT يجب أن يطابق X-User-Id (مطلوب للباكند) */
   // # FN getApiAuthHeaders
   // # AR المصادقة والجلسة (getApiAuthHeaders)
@@ -48,11 +67,17 @@
         data: { session },
       // # block — معالجة أخطاء
       } = await supa.auth.getSession();
+      let active = session;
+      const stale = !active?.access_token || accessTokenExpiresSoon(active.access_token);
+      if (stale && typeof supa.auth.refreshSession === 'function') {
+        const refreshed = await supa.auth.refreshSession();
+        if (refreshed?.data?.session?.access_token) active = refreshed.data.session;
+      }
       // # guard — شرط رفض أو خروج مبكر
-      if (!session?.access_token || !session?.user?.id) return getApiAuthHeaders();
+      if (!active?.access_token || !active?.user?.id) return getApiAuthHeaders();
       // # localStorage — تخزين محلي
       if (typeof global.writeGlotixToken === 'function') {
-        global.writeGlotixToken(session.access_token);
+        global.writeGlotixToken(active.access_token);
       }
       // # localStorage — تخزين محلي
       localStorage.setItem(
@@ -60,15 +85,15 @@
         // # تسلسل JSON للطلب
         JSON.stringify({
           // # block — تحديث واجهة/DOM
-          id: String(session.user.id),
-          email: session.user.email || '',
+          id: String(active.user.id),
+          email: active.user.email || '',
         }),
       );
       // # return — إرجاع النتيجة
       return {
-        Authorization: 'Bearer ' + session.access_token,
+        Authorization: 'Bearer ' + active.access_token,
         // # block — إرجاع نتيجة
-        'X-User-Id': String(session.user.id),
+        'X-User-Id': String(active.user.id),
       };
     } catch (_) {
       // # return — إرجاع النتيجة

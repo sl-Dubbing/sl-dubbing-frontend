@@ -7,6 +7,7 @@ import { browser } from '$app/environment';
 import { DEFAULT_MENU_AVATAR } from '$lib/config';
 import { apiBase, parseJsonSafe } from '$lib/services/api';
 import { getSupabase } from '$lib/services/supabase';
+import { refreshApiAuthHeadersFromSupabase } from '$lib/services/auth-headers';
 import { parseJwtSub, readGlotixToken, writeGlotixToken } from '$lib/services/jwt';
 import { showToast } from '$lib/stores/toast';
 import type { MenuUser } from '$lib/types/user';
@@ -94,12 +95,27 @@ async function fetchCreditsForSession(session: Session, baseUser: MenuUser): Pro
 	};
 	const base = apiBase();
 
+	async function recoverHeadersAfter401(): Promise<boolean> {
+		const recovered = await refreshApiAuthHeadersFromSupabase({ force: true });
+		if (!recovered) {
+			await clearSessionAndGuestUI('Session expired — please sign in again');
+			return false;
+		}
+		headers.Authorization = recovered.Authorization;
+		headers['X-User-Id'] = recovered['X-User-Id'];
+		return true;
+	}
+
 	if (!sessionStorage.getItem(initKey)) {
 		try {
-			const initRes = await fetch(`${base}/api/user/init`, { method: 'POST', headers });
+			let initRes = await fetch(`${base}/api/user/init`, { method: 'POST', headers });
 			if (initRes.status === 401) {
-				await clearSessionAndGuestUI('Session expired — please sign in again');
-				return;
+				if (!(await recoverHeadersAfter401())) return;
+				initRes = await fetch(`${base}/api/user/init`, { method: 'POST', headers });
+				if (initRes.status === 401) {
+					await clearSessionAndGuestUI('Session expired — please sign in again');
+					return;
+				}
 			}
 			if (initRes.ok) sessionStorage.setItem(initKey, '1');
 		} catch {
@@ -108,10 +124,14 @@ async function fetchCreditsForSession(session: Session, baseUser: MenuUser): Pro
 	}
 
 	try {
-		const res = await fetch(`${base}/api/user/credits`, { headers });
+		let res = await fetch(`${base}/api/user/credits`, { headers });
 		if (res.status === 401) {
-			await clearSessionAndGuestUI('Session expired — please sign in again');
-			return;
+			if (!(await recoverHeadersAfter401())) return;
+			res = await fetch(`${base}/api/user/credits`, { headers });
+			if (res.status === 401) {
+				await clearSessionAndGuestUI('Session expired — please sign in again');
+				return;
+			}
 		}
 		const d = await parseJsonSafe(res);
 		const cred = extractCredits(d);

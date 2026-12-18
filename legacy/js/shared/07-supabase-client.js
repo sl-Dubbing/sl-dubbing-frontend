@@ -30,8 +30,8 @@
         auth: {
           flowType: 'pkce',
           detectSessionInUrl: true,
-          // # block — قاعدة بيانات
           persistSession: true,
+          autoRefreshToken: true,
         },
       });
     }

@@ -2,7 +2,7 @@
 // # AR Build Authorization + X-User-Id headers for API calls
 
 import type { AuthHeaders } from '$lib/types/user';
-import { parseJwtSub, readGlotixToken, writeGlotixToken } from '$lib/services/jwt';
+import { accessTokenExpiresSoon, parseJwtSub, readGlotixToken, writeGlotixToken } from '$lib/services/jwt';
 import { getSupabase } from '$lib/services/supabase';
 
 function buildHeaders(token: string, userId: string): AuthHeaders {
@@ -25,16 +25,37 @@ function persistUserCache(id: string, email: string): void {
 	}
 }
 
-export async function refreshApiAuthHeadersFromSupabase(): Promise<AuthHeaders | null> {
+// # FN refreshApiAuthHeadersFromSupabase
+// # AR Refresh the Supabase access token when it is near expiry or the API returned 401
+// # KW مصادقة,auth,JWT,supabase
+export async function refreshApiAuthHeadersFromSupabase(options?: {
+	force?: boolean;
+}): Promise<AuthHeaders | null> {
 	const supa = getSupabase();
-	if (!supa?.auth?.getSession) return getApiAuthHeaders();
+	if (!supa?.auth?.getSession) return options?.force ? null : getApiAuthHeaders();
 	try {
-		const { data: { session } } = await supa.auth.getSession();
-		if (!session?.access_token || !session?.user?.id) return getApiAuthHeaders();
-		writeGlotixToken(session.access_token);
-		persistUserCache(String(session.user.id), session.user.email || '');
-		return buildHeaders(session.access_token, String(session.user.id));
+		const {
+			data: { session }
+		} = await supa.auth.getSession();
+		let active = session;
+		const stale = !active?.access_token || accessTokenExpiresSoon(active.access_token);
+		if ((options?.force || stale) && supa.auth.refreshSession) {
+			const { data } = await supa.auth.refreshSession();
+			if (data.session?.access_token && data.session.user?.id) active = data.session;
+		}
+		if (!active?.access_token || !active.user?.id) return options?.force ? null : getApiAuthHeaders();
+		if (
+			options?.force &&
+			session?.access_token &&
+			active.access_token === session.access_token &&
+			accessTokenExpiresSoon(active.access_token, 0)
+		) {
+			return null;
+		}
+		writeGlotixToken(active.access_token);
+		persistUserCache(String(active.user.id), active.user.email || '');
+		return buildHeaders(active.access_token, String(active.user.id));
 	} catch {
-		return getApiAuthHeaders();
+		return options?.force ? null : getApiAuthHeaders();
 	}
 }

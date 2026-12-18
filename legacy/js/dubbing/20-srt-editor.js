@@ -247,6 +247,34 @@
       .toLowerCase();
   }
 
+  // # FN writingDirection
+  // # AR Arabic, Hebrew, Persian, and Urdu are read right to left. Every other catalog language is left to right.
+  // # KW لغة,عربي,srt
+  function writingDirection(langCode) {
+    const base = String(langCode || '')
+      .toLowerCase()
+      .split('-')[0];
+    if (base === 'ar' || base === 'he' || base === 'fa' || base === 'ur') return 'rtl';
+    return 'ltr';
+  }
+
+  // # FN cueWritingDirection
+  // # AR The line on screen follows the language being shown, then the letters actually in the cue.
+  // # KW لغة,عربي,srt,مترجم
+  function cueWritingDirection(text) {
+    const shown = S.editorDisplayedLang
+      ? writingDirection(S.editorDisplayedLang)
+      : writingDirection(resolveSourceLangBase());
+    const rtlLetters = (
+      String(text || '').match(/[\u0590-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g) || []
+    ).length;
+    const ltrLetters = (String(text || '').match(/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/g) || [])
+      .length;
+    if (rtlLetters > ltrLetters && rtlLetters > 0) return 'rtl';
+    if (ltrLetters > rtlLetters && ltrLetters > 0) return 'ltr';
+    return shown;
+  }
+
   // # FN translateSegmentsLiteralApi
   // # AR ترجمة حرفية فورية عبر /api/dub/translate-segments
   // # KW مترجم,ترجمة
@@ -312,7 +340,7 @@
     }
 
     setSrtStatus('');
-    const translated = await translateSegmentsLiteralApi(source, tgtBase || langCode);
+    const translated = await translateSegmentsLiteralApi(source, langCode || tgtBase);
     // # guard — رفض/خروج
     if (cacheKey) S.translatedByLang[cacheKey] = translated;
     S.preTranslatedLang = langCode;
@@ -489,7 +517,11 @@
         i +
         '" title="Remove"><i class="fa-solid fa-xmark"></i></button>' +
         '</div>' +
-        '<textarea data-field="text" rows="2">' +
+        '<textarea data-field="text" rows="2" dir="' +
+        cueWritingDirection(seg.text) +
+        '" lang="' +
+        (S.editorDisplayedLang || resolveSourceLangBase() || 'en') +
+        '">' +
         String(seg.text || '')
           // # block — تنفيذ منطق — راجع الأسطر التالية
           .replace(/&/g, '&amp;')

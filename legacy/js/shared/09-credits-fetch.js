@@ -17,14 +17,21 @@
   // # KW نقاط,credits,billing,خصم,مصادقة,auth,JWT,supabase
   async function refreshAuthHeadersFromSupabaseSession(supa, session) {
     // # guard — شرط رفض أو خروج مبكر
-    if (!supa?.auth?.getSession) return null;
+    if (!supa?.auth?.refreshSession && !supa?.auth?.getSession) return null;
     // # try — معالجة عملية قد تفشل
     try {
-      const {
-        data: { session: fresh },
-      } = await supa.auth.getSession();
+      let fresh = null;
+      if (typeof supa.auth.refreshSession === 'function') {
+        const refreshed = await supa.auth.refreshSession();
+        fresh = refreshed?.data?.session || null;
+      }
+      if (!fresh?.access_token && supa.auth.getSession) {
+        const got = await supa.auth.getSession();
+        fresh = got?.data?.session || null;
+      }
       // # block — معالجة أخطاء
-      const s = fresh || session;
+      const s = fresh;
+      if (session?.access_token && s?.access_token === session.access_token) return null;
       // # guard — شرط رفض أو خروج مبكر
       if (!s?.access_token || !s?.user?.id) return null;
       // # localStorage — تخزين محلي
