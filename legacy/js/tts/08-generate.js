@@ -184,12 +184,6 @@
       // # block — معالجة صوت/استنساخ
       const isUserClone = (S.selectedVoiceId || '').startsWith('clone_');
       const isCustomUpload = S.selectedVoiceId === 'custom_clone';
-      const isPremiumVoice =
-        S.selectedVoiceId &&
-        S.selectedVoiceId !== 'quick_edge' &&
-        !isUserClone &&
-        // # block — معالجة صوت/استنساخ
-        !isCustomUpload;
 
       const { sourceCode, sourceDialect, translate } = resolveTtsTranslationContext(
         text,

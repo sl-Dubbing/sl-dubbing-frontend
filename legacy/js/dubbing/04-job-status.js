@@ -94,22 +94,6 @@
     applyExtractedVocalsUrlFromJobStatus(data);
   }
 
-  // # FN resolveAccessTokenForDubbingJobStream
-  // # AR مهام المعالجة (resolveAccessTokenForDubbingJobStream)
-  // # KW مهمة,job,polling,celery,worker,مصادقة,auth,JWT,supabase,حالة,webhook,SSE,status
-  function resolveAccessTokenForDubbingJobStream() {
-    const headers = getDubbingApiAuthHeaders();
-    const auth = String(headers?.Authorization || '').trim();
-    // # guard — رفض/خروج
-    if (auth.toLowerCase().startsWith('bearer ')) {
-      return auth.slice(7).trim();
-    }
-    // # block — تحديث واجهة/DOM
-    return typeof global.readGlotixToken === 'function'
-      ? global.readGlotixToken()
-      : String(global.sessionStorage?.getItem('token') || global.localStorage?.getItem('token') || '').trim();
-  }
-
   // # FN watchDubbingJobViaSse
   // # KW مهمة,job,polling,celery,worker,حالة,webhook,SSE,status
   function watchDubbingJobViaSse(jobId, signal, onProgressTick) {

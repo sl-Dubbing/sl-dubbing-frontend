@@ -37,22 +37,6 @@
     return out;
   }
 
-  // # FN int16ToFloat32Buffer
-  // # AR دالة int16ToFloat32Buffer (int16ToFloat32Buffer)
-  // # KW عام,general
-  function int16ToFloat32Buffer(int16Buffer) {
-    const l = int16Buffer.length / 2;
-    const view = new DataView(int16Buffer.buffer, int16Buffer.byteOffset, int16Buffer.byteLength);
-    const out = new Float32Array(l / 1);
-    for (let i = 0, j = 0; i < int16Buffer.length; i += 2, ++j) {
-      const sample = view.getInt16(i, true);
-      // # block — معالجة صوت/استنساخ
-      out[j] = sample < 0 ? sample / 0x8000 : sample / 0x7fff;
-    }
-    // # return — إرجاع النتيجة
-    return out;
-  }
-
   // # FN scheduleAudioBuffer
   // # KW عام,general
   function scheduleAudioBuffer(audioBuffer) {
