@@ -14,6 +14,24 @@
   const { normalizeTtsApiBaseUrl, resolveTtsTranslationContext } = TtsApp.helpers;
 
   let livePcmCtx = null;
+  let livePcmSources = [];
+
+  // # AR Create/resume the AudioContext inside the click gesture so Safari keeps it running.
+  async function ensureLivePcmContext() {
+    if (livePcmCtx && livePcmCtx.state !== 'closed') {
+      if (livePcmCtx.state === 'suspended') {
+        try { await livePcmCtx.resume(); } catch (_) { /* ignore */ }
+      }
+      return livePcmCtx;
+    }
+    try {
+      livePcmCtx = new AudioContext({ sampleRate: 24000 });
+      if (livePcmCtx.state === 'suspended') await livePcmCtx.resume();
+    } catch (_) {
+      livePcmCtx = null;
+    }
+    return livePcmCtx;
+  }
 
   function pcmToWavBlob(chunks, sampleRate) {
     let length = 0;
@@ -52,14 +70,16 @@
   // # FN playLivePcmStream
   // # AR Play 24 kHz PCM as it arrives, then keep a WAV for replay and download.
   async function playLivePcmStream(res) {
-    if (livePcmCtx) {
-      try { await livePcmCtx.close(); } catch (_) { /* replaced */ }
-      livePcmCtx = null;
-    }
     const sampleRate = 24000;
-    const ctx = new AudioContext({ sampleRate });
-    livePcmCtx = ctx;
-    if (ctx.state === 'suspended') await ctx.resume();
+    const ctx = await ensureLivePcmContext();
+    if (!ctx) {
+      throw new Error('Audio playback is unavailable in this browser');
+    }
+    // # block — Stop any still-playing chunks from a previous generation.
+    for (const source of livePcmSources) {
+      try { source.stop(); } catch (_) { /* already stopped */ }
+    }
+    livePcmSources = [];
     TtsApp.ui.showTtsPlayerModeUi();
     const reader = res.body.getReader();
     let nextAt = ctx.currentTime + 0.05;
@@ -87,6 +107,7 @@
           source.connect(ctx.destination);
           const when = Math.max(nextAt, ctx.currentTime + 0.02);
           source.start(when);
+          livePcmSources.push(source);
           nextAt = when + buffer.duration;
           if (!started) {
             started = true;
@@ -137,6 +158,8 @@
 
     S.generating = true;
     TtsApp.ui.showTtsLoadingModeUi();
+    // # block — Unlock audio inside the click gesture before any await (Safari keeps it running).
+    await ensureLivePcmContext();
 
     // # try — معالجة عملية قد تفشل
     try {
