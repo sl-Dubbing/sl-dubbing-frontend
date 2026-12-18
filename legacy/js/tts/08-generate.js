@@ -96,6 +96,15 @@
       }
       if (done) break;
     }
+    // # block — An empty stream is a failed generation, not a 44-byte WAV.
+    const totalBytes = collected.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+    if (totalBytes === 0) {
+      if (livePcmCtx) {
+        try { await livePcmCtx.close(); } catch (_) { /* already closed */ }
+        livePcmCtx = null;
+      }
+      throw new Error('No audio received — generation failed');
+    }
     const wavUrl = URL.createObjectURL(pcmToWavBlob(collected, sampleRate));
     if (S.currentAudio && typeof S.currentAudio.pause === 'function') {
       try { S.currentAudio.pause(); } catch (_) { /* live context already played */ }
