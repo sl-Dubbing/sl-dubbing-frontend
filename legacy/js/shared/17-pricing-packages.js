@@ -15,20 +15,20 @@
    * Modal A10G $0.000306/s ≈ $0.013/1k chars at 1100 chars/min.
    * CHAR_CREDIT_MARKUP=1.4. Retail $0.15 / 1k credits (Studio GPU was a loss at $0.10).
    * 1 credit ≈ 1 source character before markup; billed ceil(chars × 1.4).
-   * Free = 2,000 character credits (~1 min). Starter after Free = 90k ≈ 58 min. Do not cut that floor.
+   * Free = 1,000 character credits (~30 s, granted by handle_new_user). Starter after Free = 90k ≈ 58 min. Do not cut that floor.
    */
   const DEFAULT_CHARACTER_PACKS = {
     price_char_free: {
-      credits: 2000,
+      credits: 1000,
       amount_cents: 0,
       name: 'Free',
       tier: 'free',
       free: true,
-      chars_label: '2k credits',
+      chars_label: '1k credits',
       features: [
-        { text: '2,000 free credits', ok: true },
+        { text: '1,000 free credits', ok: true },
         { text: 'Dubbing + TTS access', ok: true },
-        { text: '≈ 1 min dubbed / ~1.4k TTS chars', ok: true },
+        { text: '≈ 30 s dubbed / ~700 TTS chars', ok: true },
         { text: 'Priority queue', ok: false },
       ],
       includes: '',
@@ -205,8 +205,8 @@
       planEl.textContent =
         bal <= 0
           ? "You're on Free — buy credits to dub"
-          : bal <= 2000
-            ? "You're on Free (2,000 starter credits)"
+          : bal <= 1000
+            ? "You're on Free (1,000 starter credits)"
             : bal < 90000
               // # block — نقاط/credits
               ? "You're on Starter-level credits"
@@ -339,7 +339,8 @@
             pack.amount_cents != null ? Number(pack.amount_cents) : 0,
             fallback.amount_cents || 0,
           );
-          const dollars = (cents / 100).toFixed(0);
+          // Whole dollars stay short ($33); anything else keeps cents ($13.50, $4.99).
+          const dollars = cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2);
           const popular = pack.popular || fallback.popular;
           const name = pack.name || fallback.name || 'Pack';
           const chars = pack.credits != null ? pack.credits : fallback.credits || 0;

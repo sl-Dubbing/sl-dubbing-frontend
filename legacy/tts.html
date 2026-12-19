@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta http-equiv="Cache-Control" content="public, max-age=120, must-revalidate">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://sl-dubbing--glotix-api-serve.modal.run https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>AI Text to Speech | Same Voices as Video Dubbing | Glotix</title>
     <meta name="description" content="AI text to speech with the same catalog used for video dubbing. Write lines, pick a cloned or stock voice, download natural speech in 55+ languages.">
@@ -72,7 +72,7 @@
 
         /* ?? Header ?? */
         .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; width: 100%; }
-        .user-zone { position: relative; }
+        .user-zone { position: relative; display: flex; align-items: center; gap: 12px; }
         .menu-btn { background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; }
         .dropdown-panel { position: absolute; top: calc(100% + 12px); right: 0; width: 300px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); display: none; z-index: 2000; padding: 16px; flex-direction: column; gap: 8px; }
         .dropdown-panel.active { display: flex !important; }
@@ -293,12 +293,12 @@
         .settings-sidebar { display: flex; flex-direction: column; gap: 20px; }
         .settings-group { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; }
         .settings-group h4 { margin-bottom: 15px; font-size: 1rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-        .styled-slider { width: 100%; accent-color: var(--accent-blue); margin-bottom: 10px; cursor: pointer; }
+        .styled-slider { width: 100%; accent-color: var(--primary); margin-bottom: 10px; cursor: pointer; }
         .slider-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
 
         /* ?? Voice Typing UI Styles */
         .stt-select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); font-size: 0.9rem; outline: none; background: var(--bg-page); margin-bottom: 12px; color: var(--text-main); font-family: inherit; }
-        .stt-select:focus { border-color: var(--accent-blue); }
+        .stt-select:focus { border-color: var(--primary); }
         .stt-btn { width: 100%; padding: 12px; border-radius: 10px; background: var(--bg-page); color: var(--text-main); font-weight: 600; cursor: pointer; border: 1px solid var(--border-color); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; }
         .stt-btn:hover { background: #f3f4f6; }
         @keyframes pulse-record { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); } 70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }

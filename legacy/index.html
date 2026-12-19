@@ -5,7 +5,7 @@
     <script>if(window.top===window.self){var g=document.getElementById('glotix-frame-guard');if(g)g.remove();}else{try{window.top.location=window.self.location;}catch(e){}}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://sl-dubbing--glotix-api-serve.modal.run https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Glotix | AI Video Dubbing That Keeps Original Music</title>
     <meta name="description" content="AI video dubbing studio: isolate dialogue, translate, clone the original speaker, and mix new speech over the original soundtrack. 55+ languages. Not an AI music generator — the music in your file stays.">
@@ -313,12 +313,14 @@
            ???????????????????????????????????????????????????????? */
         .section { padding: 80px 0; }
         .section-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
-        .eyebrow { display: inline-block; padding: 6px 14px; background: var(--accent-gold); color: #0a0a0a; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+        .eyebrow { display: inline-block; padding: 0; background: none; color: var(--text-muted); border-radius: 0; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
         .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.2; color: var(--heading, var(--text-main)); }
         .section-head p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
 
         /* ?? Features grid ?? */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
         .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; transition: var(--transition); position: relative; overflow: hidden; }
         .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,10,10,0.08); border-color: #d0cfcb; }
         .feature-icon { margin-bottom: 18px; }
@@ -577,7 +579,7 @@
 <div class="page">
     <section class="hero">
         <h1>AI video dubbing.<br>Keep the music and the voice.</h1>
-        <p class="hero-lead">A professional AI dubbing website for dialogue replacement: isolate speech, translate the script, clone the speaker, then mix a new track over your original soundtrack.</p>
+        <p class="hero-lead">Upload a video, pick a language, and Glotix replaces only the dialogue. Your music and sound effects stay exactly where they were.</p>
     </section>
 
     <div class="tools-row">
@@ -660,14 +662,14 @@
         </div>
 
         <div class="lang-showcase-visual">
-            <img src="icon-index/Laptop.jpg" alt="Glotix on laptop — multi-language studio" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="icon-index/studio-languages.jpg" alt="Glotix dubbing studio with the target-language picker open" width="1120" height="700" loading="lazy" decoding="async">
         </div>
 
         <div class="lang-stats">
             <div class="lang-stat"><div class="num" id="langCountNum">55+</div><div class="lbl">Language options</div></div>
             <div class="lang-stat"><div class="num">MSA / EG</div><div class="lbl">Arabic options</div></div>
             <div class="lang-stat"><div class="num">2</div><div class="lbl">Studios: dub and TTS</div></div>
-            <div class="lang-stat"><div class="num">2k</div><div class="lbl">Free starter credits</div></div>
+            <div class="lang-stat"><div class="num">1k</div><div class="lbl">Free starter credits</div></div>
         </div>
     </section>
 
@@ -740,37 +742,27 @@
                 <a href="/dubbing" class="btn-cta primary">Start Dubbing <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="showcase-visual">
-                <h4>Language jobs (demo)</h4>
+                <h4>What happens to your clip</h4>
                 <div class="showcase-mock">
                     <div class="showcase-mock-line">
-                        <span class="lang-flag-shell" style="--flag-size:20px"><img class="lang-flag" src="https://hatscripts.github.io/circle-flags/flags/us.svg" alt=""></span>
-                        <span style="font-size:0.9rem;">English (source)</span>
-                        <div class="bar"><i style="width:100%"></i></div>
-                        <span class="pct">100%</span>
+                        <i class="fa-solid fa-wave-square" style="width:22px;text-align:center;color:#fcca69;"></i>
+                        <span style="font-size:0.9rem;">Split voice from music and effects</span>
                     </div>
                     <div class="showcase-mock-line">
-                        <span class="lang-flag-shell" style="--flag-size:20px"><img class="lang-flag" src="https://hatscripts.github.io/circle-flags/flags/it.svg" alt=""></span>
-                        <span style="font-size:0.9rem;">Italian</span>
-                        <div class="bar"><i style="width:96%"></i></div>
-                        <span class="pct">96%</span>
+                        <i class="fa-solid fa-closed-captioning" style="width:22px;text-align:center;color:#fcca69;"></i>
+                        <span style="font-size:0.9rem;">Transcribe the original lines</span>
                     </div>
                     <div class="showcase-mock-line">
-                        <span class="lang-flag-shell" style="--flag-size:20px"><img class="lang-flag" src="https://hatscripts.github.io/circle-flags/flags/mx.svg" alt=""></span>
-                        <span style="font-size:0.9rem;">Spanish</span>
-                        <div class="bar"><i style="width:88%"></i></div>
-                        <span class="pct">88%</span>
+                        <i class="fa-solid fa-language" style="width:22px;text-align:center;color:#fcca69;"></i>
+                        <span style="font-size:0.9rem;">Translate to the target language</span>
                     </div>
                     <div class="showcase-mock-line">
-                        <span class="lang-flag-shell" style="--flag-size:20px"><img class="lang-flag" src="https://hatscripts.github.io/circle-flags/flags/sa.svg" alt=""></span>
-                        <span style="font-size:0.9rem;">Arabic</span>
-                        <div class="bar"><i style="width:74%"></i></div>
-                        <span class="pct">74%</span>
+                        <i class="fa-solid fa-microphone-lines" style="width:22px;text-align:center;color:#fcca69;"></i>
+                        <span style="font-size:0.9rem;">Voice the lines (stock or cloned voice)</span>
                     </div>
                     <div class="showcase-mock-line">
-                        <span class="lang-flag-shell" style="--flag-size:20px"><img class="lang-flag" src="https://hatscripts.github.io/circle-flags/flags/fr.svg" alt=""></span>
-                        <span style="font-size:0.9rem;">French</span>
-                        <div class="bar"><i style="width:62%"></i></div>
-                        <span class="pct">62%</span>
+                        <i class="fa-solid fa-sliders" style="width:22px;text-align:center;color:#fcca69;"></i>
+                        <span style="font-size:0.9rem;">Mix back over the untouched soundtrack</span>
                     </div>
                 </div>
             </div>
@@ -878,9 +870,9 @@
 
     <!-- ???????????????? CTA banner ???????????????? -->
     <section class="cta-banner">
-        <span class="eyebrow" style="background:rgba(255,255,255,0.1); color:#cbd5e1;">Start free</span>
+        <span class="eyebrow" style="color:#cbd5e1;">Start free</span>
         <h2>Open a studio account</h2>
-        <p>New accounts start with 2,000 character credits. That is enough for a short dubbed clip or a batch of TTS lines. No card on sign-up.</p>
+        <p>New accounts start with 1,000 character credits. That is enough for a 30-second dubbed clip or a few TTS lines. No card on sign-up.</p>
         <div class="cta-buttons">
             <a href="/signup" class="btn-cta primary">Create account</a>
             <a href="/pricing" class="btn-cta outline">Credits and packs</a>

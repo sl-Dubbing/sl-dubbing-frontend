@@ -299,7 +299,7 @@
     }
     // # guard — شرط رفض أو خروج مبكر
     if (mode === 'default') {
-      iconEl.innerHTML = '<i class="fa-solid fa-robot" style="font-size:1.1rem;color:#6b7280;"></i>';
+      iconEl.innerHTML = '<i class="fa-solid fa-microphone-lines" style="font-size:1.1rem;color:#6b7280;"></i>';
       // # return — إرجاع النتيجة
       return;
     }

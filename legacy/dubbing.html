@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <!-- Short cache: soft reload stays fast for users; JS query ?v= still busts after deploys -->
     <meta http-equiv="Cache-Control" content="public, max-age=120, must-revalidate">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://sl-dubbing--glotix-api-serve.modal.run https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.glotix.ai https://*.supabase.co https://glotix.ai https://ui-avatars.com https://*.googleusercontent.com https://hatscripts.github.io; media-src 'self' blob: https://cdn.glotix.ai https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.r2.dev; connect-src 'self' https://api.glotix.ai https://*.supabase.co wss://*.supabase.co https://cdn.glotix.ai https://*.r2.cloudflarestorage.com https://*.r2.dev https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>AI Video Dubbing Studio | Keep Original Music | Glotix</title>
     <meta name="description" content="AI video dubbing online: upload a clip, translate dialogue, clone the original speaker, and download a dubbed file with the soundtrack kept in the mix. 55+ languages.">
@@ -134,7 +134,7 @@
             background: #fff;
         }
         .dub-media-row.is-visible .replace-media-btn { display: inline-flex; }
-        .upload-icon { font-size: 3rem; color: #60a5fa; margin-bottom: 15px; }
+        .upload-icon { font-size: 3rem; color: var(--accent-gold-hover, #f5bc52); margin-bottom: 15px; }
         .upload-title { font-weight: 600; font-size: 1.2rem; color: var(--text-main); }
         .upload-subtitle { color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; }
         #previewArea {
@@ -818,7 +818,7 @@
             </button>
             <video id="videoPreview" controls></video>
             <div id="audioPreviewLabel">
-                <i class="fa-solid fa-music fa-3x" style="color:#60a5fa;"></i>
+                <i class="fa-solid fa-music fa-3x" style="color:var(--accent-gold-hover, #f5bc52);"></i>
                 <h4 id="audioFileName" style="margin-top:15px;font-weight:500;"></h4>
             </div>
         </div>
@@ -877,7 +877,7 @@
                     </div>
                 </div>
                 <div class="voice-option-basic selected" id="voiceOptDefault" onclick="selectVoiceOption('default','',this,'','Default Voice')">
-                    <i class="fa-solid fa-robot"></i>
+                    <i class="fa-solid fa-microphone-lines"></i>
                     <div style="display:flex;flex-direction:column;">
                         <span style="font-weight:600;font-size:0.95rem;color:var(--text-main);">Default Voice</span>
                     </div>
@@ -1340,7 +1340,7 @@
 <script defer src="js/dubbing/02-api-config.js?v=20260817sec"></script>
 <script defer src="js/dubbing/03-api-fetch.js?v=20260928pace"></script>
 <script defer src="js/dubbing/05-voice-payload.js?v=20261002clone1"></script>
-<script defer src="js/dubbing/06-voice-html.js?v=20261005preset"></script>
+<script defer src="js/dubbing/06-voice-html.js?v=20261219design"></script>
 <script defer src="js/dubbing/07-voice-api.js?v=22"></script>
 <script defer src="js/dubbing/08-voice-save-modal.js?v=20261005save"></script>
 <script defer src="js/dubbing/09-voice-recorder.js?v=20260621"></script>
