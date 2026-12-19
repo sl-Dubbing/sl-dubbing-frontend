@@ -15,7 +15,7 @@
    * Modal A10G $0.000306/s ≈ $0.013/1k chars at 1100 chars/min.
    * CHAR_CREDIT_MARKUP=1.4. Retail $0.15 / 1k credits (Studio GPU was a loss at $0.10).
    * 1 credit ≈ 1 source character before markup; billed ceil(chars × 1.4).
-   * Free = 1,000 character credits (~30 s, granted by handle_new_user). Starter after Free = 90k ≈ 58 min. Do not cut that floor.
+   * Free = 1,000 character credits (~30 s, granted by handle_new_user). Packs (Dec 2026, vs ElevenLabs): Trial $4.99/33k, Starter $10/70k, Creator $22/160k, Pro $49/370k, Studio $99/780k. Must match stripe_billing.rs default_packages().
    */
   const DEFAULT_CHARACTER_PACKS = {
     price_char_free: {
@@ -33,76 +33,76 @@
       ],
       includes: '',
     },
-    price_char_starter: {
-      credits: 90000,
-      amount_cents: 1350,
-      name: 'Starter',
-      tier: 'starter',
-      chars_label: '90k credits',
+    price_char_trial: {
+      credits: 33000,
+      amount_cents: 499,
+      name: 'Trial',
+      tier: 'trial',
+      chars_label: '33k credits',
       features: [
-        { text: '90,000 credits', ok: true },
-        { text: '≈ 58 min of dubbed speech', ok: true },
+        { text: '33,000 credits', ok: true },
+        { text: '≈ 21 min of dubbed speech', ok: true },
         { text: 'Voice cloning', ok: true },
-        { text: 'Commercial license', ok: true },
+        { text: 'One-time purchase', ok: true },
       ],
       includes: '+ Everything in Free',
     },
+    price_char_starter: {
+      credits: 70000,
+      amount_cents: 1000,
+      name: 'Starter',
+      tier: 'starter',
+      chars_label: '70k credits',
+      features: [
+        { text: '70,000 credits', ok: true },
+        { text: '≈ 45 min of dubbed speech', ok: true },
+        { text: 'Voice cloning', ok: true },
+        { text: 'Commercial license', ok: true },
+      ],
+      includes: '+ Everything in Trial',
+    },
     price_char_creator: {
-      credits: 220000,
-      amount_cents: 3300,
+      credits: 160000,
+      amount_cents: 2200,
       name: 'Creator',
       tier: 'creator',
       popular: true,
-      chars_label: '220k credits',
+      chars_label: '160k credits',
       features: [
-        { text: '220,000 credits', ok: true },
-        { text: '≈ 2.4 hours of dubbed speech', ok: true },
+        { text: '160,000 credits', ok: true },
+        { text: '≈ 1.7 hours of dubbed speech', ok: true },
         { text: 'Higher concurrency', ok: true },
         { text: '192 kbps audio', ok: true },
       ],
       includes: '+ Everything in Starter',
     },
     price_char_pro: {
-      credits: 990000,
-      amount_cents: 14850,
+      credits: 370000,
+      amount_cents: 4900,
       name: 'Pro',
       tier: 'pro',
-      chars_label: '990k credits',
+      chars_label: '370k credits',
       features: [
-        { text: '990,000 credits', ok: true },
-        { text: '≈ 11 hours of dubbed speech', ok: true },
+        { text: '370,000 credits', ok: true },
+        { text: '≈ 4 hours of dubbed speech', ok: true },
         { text: 'API access', ok: true },
-        { text: 'Team-ready workflows', ok: true },
+        { text: 'Priority support', ok: true },
       ],
       includes: '+ Everything in Creator',
     },
-    price_char_scale: {
-      credits: 3300000,
-      amount_cents: 49500,
-      name: 'Scale',
-      tier: 'scale',
-      chars_label: '3.3M credits',
+    price_char_studio: {
+      credits: 780000,
+      amount_cents: 9900,
+      name: 'Studio',
+      tier: 'studio',
+      chars_label: '780k credits',
       features: [
-        { text: '3,300,000 credits', ok: true },
-        { text: '≈ 36 hours of dubbed speech', ok: true },
-        { text: 'Workspace seats', ok: true },
-        { text: 'Priority support', ok: true },
-      ],
-      includes: '+ Everything in Pro',
-    },
-    price_char_business: {
-      credits: 9900000,
-      amount_cents: 148500,
-      name: 'Business',
-      tier: 'business',
-      chars_label: '9.9M credits',
-      features: [
-        { text: '9,900,000 credits', ok: true },
-        { text: '≈ 107 hours of dubbed speech', ok: true },
-        { text: 'Production volume ready', ok: true },
+        { text: '780,000 credits', ok: true },
+        { text: '≈ 8.4 hours of dubbed speech', ok: true },
+        { text: 'Team-ready workflows', ok: true },
         { text: 'Dedicated support lane', ok: true },
       ],
-      includes: '+ Everything in Scale',
+      includes: '+ Everything in Pro',
     },
   };
 
@@ -207,19 +207,17 @@
           ? "You're on Free — buy credits to dub"
           : bal <= 1000
             ? "You're on Free (1,000 starter credits)"
-            : bal < 90000
+            : bal < 70000
               // # block — نقاط/credits
               ? "You're on Starter-level credits"
-              : bal < 220000
+              : bal < 160000
                 ? "You're on Creator-level credits"
-                : bal < 990000
+                : bal < 370000
                   ? "You're on Pro-level credits"
-                  : bal < 3300000
+                  : bal < 780000
                     // # block — نقاط/credits
-                    ? "You're on Scale-level credits"
-                    : bal < 9900000
-                      ? "You're on Business-level credits"
-                      : "You're on high-volume credits";
+                    ? "You're on Studio-level credits"
+                    : "You're on high-volume credits";
     }
   }
 
