@@ -198,7 +198,8 @@
     item = document.createElement('div');
     item.className = 'side-lang-card';
     item.id = cardId;
-    item.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ${entry.langName || langCode}`;
+    item.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ';
+    item.append(document.createTextNode(String(entry.langName || langCode || '')));
     cinemaList.prepend(item);
     // # return — إرجاع النتيجة
     return item;
@@ -239,7 +240,7 @@
       if (!outputUrl) {
         // # شرط — فرع منطقي
         if (item) {
-          item.innerHTML = `${DubbingApp.voiceHtml.buildLanguageFlagImgHtml(langCode)} ${entry.langName} <i class="fa-solid fa-triangle-exclamation"></i>`;
+          item.innerHTML = `${DubbingApp.voiceHtml.buildLanguageFlagImgHtml(langCode)} ${String(entry.langName || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])} <i class="fa-solid fa-triangle-exclamation"></i>`;
         // # block — معالجة صوت/استنساخ
         }
         global.showToast?.(`${entry.langName}: completed but no media URL returned`, 'error');
@@ -255,7 +256,7 @@
         // # شرط — فرع منطقي
         if (item) {
           // # block — معالجة صوت/استنساخ
-          item.innerHTML = `${DubbingApp.voiceHtml.buildLanguageFlagImgHtml(langCode)} ${entry.langName} <i class="fa-solid fa-circle-check"></i>`;
+          item.innerHTML = `${DubbingApp.voiceHtml.buildLanguageFlagImgHtml(langCode)} ${String(entry.langName || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])} <i class="fa-solid fa-circle-check"></i>`;
           item.onclick = () => DubbingApp.ui.switchCinemaResultsToLanguage(langCode);
           // # block — معالجة صوت/استنساخ
           const cinemaList = document.getElementById('cinemaLangs');

@@ -34,7 +34,7 @@
     <link rel="icon" type="image/svg+xml" href="/logo/logo_arrow_White.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <link rel="stylesheet" href="css/logo.css?v=20261005beta">
-    <link rel="stylesheet" href="css/brand-theme.css?v=20260818font">
+    <link rel="stylesheet" href="css/brand-theme.css?v=20261219dark">
     <link rel="stylesheet" href="css/theme.css?v=20260818icons">
     <script>
       (function () {
@@ -80,7 +80,7 @@
         /* ?? Dropdown ?? */
         .user-zone { position: relative; display: flex; align-items: center; gap: 12px; }
         .menu-btn { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px 18px; border-radius: var(--radius-pill); cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; color: var(--text-main); transition: var(--transition); }
-        .menu-btn:hover { background: var(--bg-soft); border-color: #d0cfcb; transform: translateY(-1px); }
+        .menu-btn:hover { background: var(--bg-soft); border-color: var(--border-light); transform: translateY(-1px); }
 
         .dropdown-panel { position: absolute; top: calc(100% + 12px); right: 0; width: 300px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 12px 40px rgba(10,10,10,0.08); padding: 16px; display: flex; flex-direction: column; gap: 8px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: 0.25s cubic-bezier(0.32, 0.72, 0, 1); z-index: 1000; }
         .dropdown-panel.active { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -200,7 +200,7 @@
         .tool-card .go { font-weight: 650; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; color: var(--text-muted); margin-top: auto; transition: var(--transition); }
         .tool-card:hover {
             transform: translateY(-4px);
-            border-color: #d0cfcb;
+            border-color: var(--border-light);
         }
         .tool-card:hover .go { color: var(--heading, var(--text-main)); }
         .tool-card:hover h3 { color: var(--heading, var(--text-main)); }
@@ -322,9 +322,9 @@
         @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
         .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; transition: var(--transition); position: relative; overflow: hidden; }
-        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,10,10,0.08); border-color: #d0cfcb; }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,10,10,0.08); border-color: var(--border-light); }
         .feature-icon { margin-bottom: 18px; }
-        /* Empty triangle shell (icon-index/4.png?v=2) + black glyph — same tilt as tool cards */
+        /* Empty triangle shell (icon-index/4.png?v=3) + black glyph — same tilt as tool cards */
         .feature-icon.feature-icon--shell {
             width: 64px !important;
             height: 64px !important;
@@ -530,7 +530,7 @@
 <body>
 
 <header class="top-bar">
-        <a class="logo" href="/">
+        <a class="logo" href="/" aria-label="Glotix home">
         <span class="logo-lockup">
             <img class="logo-mark logo-img--light" src="/logo/logo_arrow_White.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_White.svg'">
             <img class="logo-mark logo-img--dark" src="/logo/logo_arrow_Black.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_Black.svg'">
@@ -584,12 +584,12 @@
 
     <div class="tools-row">
         <a class="tool-card tts" href="/tts">
-            <span class="ico ico--asset"><img src="icon-index/1.png?v=2" alt="" width="72" height="72" decoding="async"></span>
+            <span class="ico ico--asset"><img src="icon-index/1.png?v=3" alt="" width="72" height="72" decoding="async"></span>
             <h3>Text to Speech</h3>
             <span class="go">Open <i class="fas fa-arrow-right"></i></span>
         </a>
         <a class="tool-card dub" href="/dubbing">
-            <span class="ico ico--asset"><img src="icon-index/2.png?v=2" alt="" width="72" height="72" decoding="async"></span>
+            <span class="ico ico--asset"><img src="icon-index/2.png?v=3" alt="" width="72" height="72" decoding="async"></span>
             <h3>Video dubbing</h3>
             <span class="go">Open <i class="fas fa-arrow-right"></i></span>
         </a>
@@ -605,7 +605,7 @@
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>
                 </div>
                 <h3>Language packs</h3>
@@ -613,7 +613,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
                 </div>
                 <h3>Catalog and cloned voices</h3>
@@ -621,7 +621,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-microphone" aria-hidden="true"></i>
                 </div>
                 <h3>Voice from the source video</h3>
@@ -629,7 +629,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
                 </div>
                 <h3>Progress you can watch</h3>
@@ -637,7 +637,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-music" aria-hidden="true"></i>
                 </div>
                 <h3>Music and effects stay</h3>
@@ -645,7 +645,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                 </div>
                 <h3>Your files, your account</h3>
@@ -805,7 +805,7 @@
         <div class="usecases-grid">
             <div class="usecase-tile">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>
                 </div>
                 <h4>Published video</h4>
@@ -813,7 +813,7 @@
             </div>
             <div class="usecase-tile">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
                 </div>
                 <h4>Lessons</h4>
@@ -821,7 +821,7 @@
             </div>
             <div class="usecase-tile">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
                 </div>
                 <h4>Internal video</h4>
@@ -829,7 +829,7 @@
             </div>
             <div class="usecase-tile">
                 <div class="feature-icon feature-icon--shell">
-                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=2" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
+                    <span class="feature-icon-triangle" aria-hidden="true"><img src="icon-index/4.png?v=3" alt="" width="64" height="64" decoding="async" aria-hidden="true"></span>
                     <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
                 </div>
                 <h4>Speech only</h4>
@@ -883,7 +883,7 @@
     <footer class="site-footer">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="logo logo-sm" href="/">
+                <a class="logo logo-sm" href="/" aria-label="Glotix home">
         <span class="logo-lockup">
             <img class="logo-mark logo-img--light" src="/logo/logo_arrow_White.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_White.svg'">
             <img class="logo-mark logo-img--dark" src="/logo/logo_arrow_Black.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_Black.svg'">

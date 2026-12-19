@@ -139,7 +139,7 @@
   // # AR دالة _orderedPackEntries (_orderedPackEntries)
   // # KW عام,general
   function _orderedPackEntries(packs) {
-    const preferred = ['free', 'starter', 'creator', 'pro', 'scale', 'business', 'elite'];
+    const preferred = ['free', 'trial', 'starter', 'creator', 'pro', 'studio', 'scale', 'business', 'elite'];
     const entries = Object.entries(packs || {}).filter(
       ([, pack]) => pack && pack.tier !== 'custom',
     );

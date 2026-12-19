@@ -40,7 +40,7 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous"></noscript>
     <link rel="stylesheet" href="css/logo.css?v=20261005beta">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/brand-theme.css?v=20260818font">
+    <link rel="stylesheet" href="css/brand-theme.css?v=20261219dark">
     <link rel="stylesheet" href="css/theme.css?v=20260717s">
     <script>
       (function () {
@@ -482,7 +482,7 @@
         .voice-option-basic { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
         .voice-option-basic:hover { background: #f3f4f6; }
         .voice-option-basic.selected { background: #eff6ff; border-color: #bfdbfe; }
-        .voice-option-basic i { color: var(--accent-blue); font-size: 1.2rem; background: #fff; padding: 8px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .voice-option-basic i { color: var(--accent-blue); font-size: 1.2rem; background: var(--bg-card); padding: 8px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .premium-voices-grid { display: flex; flex-wrap: wrap; gap: 15px; padding: 10px 5px; }
         .voice-avatar-card { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; width: 75px; }
         .voice-avatar-wrapper { position: relative; width: 65px; height: 65px; border-radius: 50%; border: 2px solid transparent; padding: 2px; transition: 0.2s; }
@@ -760,9 +760,10 @@
     </style>
 </head>
 <body>
+    <h1 class="sr-only">AI video dubbing studio</h1>
 
 <header class="top-bar">
-    <a class="logo" href="/">
+    <a class="logo" href="/" aria-label="Glotix home">
         <span class="logo-lockup">
             <img class="logo-mark logo-img--light" src="/logo/logo_arrow_White.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_White.svg'">
             <img class="logo-mark logo-img--dark" src="/logo/logo_arrow_Black.svg" alt="" onerror="this.onerror=null;this.src='logo/logo_arrow_Black.svg'">
@@ -1351,7 +1352,7 @@
 <script defer src="js/dubbing/11b-browser-audio-extract.js?v=1"></script>
 <script defer src="js/dubbing/12-start-dubbing.js?v=20261006play"></script>
 <script defer src="js/dubbing/13-recent-jobs.js?v=20261003dl"></script>
-<script defer src="js/dubbing/17-pending-jobs-resume.js?v=20261005save"></script>
+<script defer src="js/dubbing/17-pending-jobs-resume.js?v=20261219xss"></script>
 <script defer src="js/dubbing/14-media-input.js?v=20260718a"></script>
 <script defer src="js/dubbing/20-srt-editor.js?v=20261011dir"></script>
 <script defer src="js/dubbing/19-cost-estimate.js?v=20260925b"></script>

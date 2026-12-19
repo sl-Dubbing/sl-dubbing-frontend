@@ -397,3 +397,73 @@ button.primary-action:hover,
     background: var(--bg-soft) !important;
     color: var(--heading) !important;
 }
+
+
+/* ══════════════════════════════════════════
+   Accessibility helpers (audit Dec 2026) — no visual change for regular users.
+   ══════════════════════════════════════════ */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Visitors who ask the OS for less motion: keep state changes (colors, opacity),
+   drop looping/moving animation and smooth scrolling. Spinners stop but stay visible. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    }
+}
+
+/* ══════════════════════════════════════════
+   Dark-mode fixes (audit Dec 2026). Every rule is scoped to
+   html[data-theme="dark"], so light mode stays pixel-identical.
+   Root cause: headings/buttons switch to white text in dark,
+   while several backgrounds are hard-coded white or gold.
+   ══════════════════════════════════════════ */
+/* Text on gold chips is always dark (gold never flips). */
+html[data-theme="dark"] .btn-gold,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .hero-badge,
+html[data-theme="dark"] .ba-step-pill { color: #0a0a0a !important; }
+
+/* Secondary buttons: white background was fixed; give them the dark card surface. */
+html[data-theme="dark"] .btn-login,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .btn-cta.outline,
+html[data-theme="dark"] .btn-redub-cancel,
+html[data-theme="dark"] .btn-clear { background: var(--bg-card) !important; }
+
+/* Active tabs use the primary colour (white in dark) as background -> dark text. */
+html[data-theme="dark"] .filter-tab.active,
+html[data-theme="dark"] .view-switcher button.active,
+html[data-theme="dark"] .filter-tab.active .count { color: #0a0a0a !important; }
+html[data-theme="dark"] .filter-tab.active .count { background: rgba(0, 0, 0, 0.08); }
+html[data-theme="dark"] .filter-tab:not(.active) .count { background: rgba(255, 255, 255, 0.12); }
+
+/* Sign-in button: primary background is white in dark. */
+html[data-theme="dark"] .login-btn { color: #0a0a0a; }
+
+/* Pricing page keeps its own palette (--text / --muted / --border): map it to the theme in dark. */
+html[data-theme="dark"] { --text: var(--text-main); --muted: var(--text-muted); --border: var(--border-color); }
+html[data-theme="dark"] .plan-card,
+html[data-theme="dark"] .usage-card,
+html[data-theme="dark"] .billing-gear,
+html[data-theme="dark"] .billing-toggle button.active { background: var(--bg-card); border-color: var(--border-color); }
+html[data-theme="dark"] .plan-btn { background: transparent; color: var(--heading); border-color: var(--heading); }
+html[data-theme="dark"] .plan-btn:hover { background: var(--bg-soft); }
+html[data-theme="dark"] .plan-btn-primary { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+html[data-theme="dark"] .plan-btn-primary:hover { background: #e8e8e8; }
+html[data-theme="dark"] .info-banner { background: rgba(59, 130, 246, 0.12); border-color: rgba(96, 165, 250, 0.35); }
+html[data-theme="dark"] .info-banner p { color: #93c5fd; }
+html[data-theme="dark"] .info-banner i { color: #60a5fa; }
+html[data-theme="dark"] { --check: #ffffff; }
+html[data-theme="dark"] .plan-features li { color: var(--text-muted); }
+html[data-theme="dark"] .plan-features li.is-missing { color: #8a8a8a; }
+html[data-theme="dark"] .billing-toggle { background: var(--bg-soft); }
+html[data-theme="dark"] .custom-amount-row { background: var(--bg-soft); }
+html[data-theme="dark"] .custom-currency { background: var(--bg-card); }
+html[data-theme="dark"] .custom-amount-input { color: var(--text-main); }

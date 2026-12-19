@@ -372,7 +372,7 @@
       renderRecentTtsWorksGrid(combined);
     } else if (grid) {
       grid.innerHTML =
-        '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#9ca3af;font-size:0.9rem;"><i class="fa-regular fa-folder-open" style="margin-right:8px;"></i>No recent TTS works yet</div>';
+        '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted, #6b6b6b);font-size:0.9rem;"><i class="fa-regular fa-folder-open" style="margin-right:8px;"></i>No recent TTS works yet</div>';
     }
   }
 
