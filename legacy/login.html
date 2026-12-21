@@ -32,7 +32,7 @@
       })();
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous"></script>
+    <script src="/js/vendor/supabase-js-2.49.1/supabase.js" integrity="sha384-tuevtT+97g9yLeuT/m52ejUJbc0hzsN6MPLiQEccySreiGjrcgk2tMBJR7/l6HGM" crossorigin="anonymous"></script>
     <style>
         :root {
             --accent-gold: #fcca69; --accent-yellow: #fcca69; --bg-soft: #eeedea;
@@ -148,13 +148,35 @@
 const SUPABASE_URL = window.APP_CONFIG?.SUPABASE_URL || 'https://ckjkkxrlgisjdolwddfg.supabase.co';
 const SUPABASE_KEY = window.APP_CONFIG?.SUPABASE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNramtreHJsZ2lzamRvbHdkZGZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NjU0OTUsImV4cCI6MjA5MzA0MTQ5NX0.F-4TbmO6_7plPm8NBr_6djCv6gtEPpWFw9J7m8vTs6M';
 
-if (typeof window.supabase === 'undefined') {
-    showError('Failed to load Supabase library. Please refresh the page.');
+// # guard — No library means no client; the buttons explain that instead of throwing
+// "Cannot access 'supaClient' before initialization".
+const AUTH_UNAVAILABLE = 'Sign-in could not load. Check your connection and refresh the page.';
+const supaClient = (window.supabase && typeof window.supabase.createClient === 'function')
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true }
+    })
+    : null;
+if (!supaClient) showError(AUTH_UNAVAILABLE);
+
+// # block — Plain-language messages for the errors people actually hit on phones.
+function friendlyAuthError(err, fallback) {
+    const raw = String((err && err.message) || err || '').trim();
+    const low = raw.toLowerCase();
+    if (!raw) return fallback;
+    if (low.includes('failed to fetch') || low.includes('load failed') || low.includes('networkerror') || low.includes('network request failed')) {
+        return 'Network problem. Check your connection and try again.';
+    }
+    if (low.includes('invalid login credentials')) return 'Wrong email or password.';
+    if (low.includes('email not confirmed')) return 'Please confirm your email first (check your inbox).';
+    if (low.includes('rate limit') || low.includes('too many')) return 'Too many attempts. Wait a minute and try again.';
+    return raw;
 }
 
-const supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true }
-});
+// # block — Google refuses sign-in inside app browsers (Instagram, Facebook, TikTok...).
+function inAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|; wv\)/i.test(ua);
+}
 
 let _redirectingAfterAuth = false;
 function persistSessionAndGoHome(session) {
@@ -168,7 +190,9 @@ function persistSessionAndGoHome(session) {
     window.location.href = '/';
 }
 
-if (window.location.hash && window.location.hash.includes('access_token')) {
+if (!supaClient) {
+    // nothing to restore
+} else if (window.location.hash && window.location.hash.includes('access_token')) {
     supaClient.auth.getSession().then(({ data: { session } }) => { if (session) persistSessionAndGoHome(session); });
     supaClient.auth.onAuthStateChange((event, session) => {
         if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session) persistSessionAndGoHome(session);
@@ -179,6 +203,11 @@ if (window.location.hash && window.location.hash.includes('access_token')) {
 
 async function signInWithGoogle() {
     const btn = document.getElementById('googleBtn');
+    if (!supaClient) { showError(AUTH_UNAVAILABLE); return; }
+    if (inAppBrowser()) {
+        showError('Google sign-in does not work inside this app. Open glotix.ai in Chrome or Safari, or sign in with email.');
+        return;
+    }
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Redirecting...';
     try {
@@ -188,7 +217,7 @@ async function signInWithGoogle() {
         });
         if (error) throw error;
     } catch (err) {
-        showError(err.message || 'Google sign-in failed');
+        showError(friendlyAuthError(err, 'Google sign-in failed'));
         btn.disabled = false;
         btn.innerHTML = '<i class="fab fa-google" style="color: #ea4335;"></i> Continue with Google';
     }
@@ -200,6 +229,7 @@ async function handleLogin(e) {
     const password = document.getElementById('password').value;
     const btn = document.getElementById('loginBtn');
     hideError();
+    if (!supaClient) { showError(AUTH_UNAVAILABLE); return; }
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Signing in...';
     try {
@@ -213,7 +243,7 @@ async function handleLogin(e) {
             window.location.href = '/';
         }
     } catch (err) {
-        showError(err.message || 'Login failed');
+        showError(friendlyAuthError(err, 'Login failed'));
         btn.disabled = false;
         btn.textContent = 'Sign In';
     }
@@ -232,13 +262,14 @@ document.getElementById('signupLink')?.addEventListener('click', async function(
     const password = document.getElementById('password')?.value;
     if (!email || !password || password.length < 6) { showError('Enter email and password (min 6 characters) to create an account.'); return; }
     hideError();
+    if (!supaClient) { showError(AUTH_UNAVAILABLE); return; }
     try {
         const redirectTo = window.location.origin + '/auth/confirm.html';
         const { data, error } = await supaClient.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } });
         if (error) throw error;
         if (data.session) { persistSessionAndGoHome(data.session); return; }
         showError('Account created. Sign in with your email and password.');
-    } catch (err) { showError(err.message || 'Sign up failed'); }
+    } catch (err) { showError(friendlyAuthError(err, 'Sign up failed')); }
 });
 
 // # block — /signup and /login?signup=1 should feel like registration, not a 404
